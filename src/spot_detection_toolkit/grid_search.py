@@ -195,9 +195,10 @@ def grid_search(
     output_root = Path(output_root).resolve()
     tag = run_name(tool, model_path)
     subdir = results_dirname(tool, model_path)
-    eval_kw = dict(
-        voxel_size=voxel_size if mode == "3d" else None, stack=mode == "2d_stack"
-    )
+    eval_kw = {
+        "voxel_size": voxel_size if mode == "3d" else None,
+        "stack": mode == "2d_stack",
+    }
 
     model_path = resolve_model(tool, mode, model_path)
     detector = make_detector(

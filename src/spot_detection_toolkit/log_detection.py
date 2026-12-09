@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from functools import lru_cache
+from functools import cache
 
 import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_laplace
@@ -55,7 +55,7 @@ def compute_axial_sigma(
     return 2 * wavelength * refractive_index / NA**2 / FWHM_TO_SIGMA / axial_spacing
 
 
-@lru_cache(maxsize=None)  # depends on the sigmas only: computed once per sigmas
+@cache  # depends on the sigmas only: computed once per sigmas
 def estimate_log_rescale_factor(sigmas: tuple[float, ...]) -> float:
     """Rescale factor for a LoG filter response.
 
