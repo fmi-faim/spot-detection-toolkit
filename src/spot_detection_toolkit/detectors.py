@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Union
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -20,6 +20,7 @@ DEFAULT_MODELS = {
     "piscis": {"2d": "20251212"},
     "ufish": {"2d": "v1.0-alldata-ufish_c32.pth"},
 }
+
 
 def load_spotiflow(
     model: str | Path, inference_mode: bool = True, map_location: str = "auto"
@@ -69,7 +70,7 @@ def load_ufish_weights(ufish: Any, model: str | Path) -> None:
 
 
 def _sanitize_h(threshold: float, image: np.ndarray) -> int:
-    h = int(round(threshold))
+    h = round(threshold)
     if np.issubdtype(image.dtype, np.integer):
         h = min(h, np.iinfo(image.dtype).max)
     return h
@@ -433,7 +434,7 @@ DETECTORS = {
 
 TOOLS = list(DETECTORS)
 
-Detector = Union[LoG, Piscis, UFish, Spotiflow]
+Detector = LoG | Piscis | UFish | Spotiflow
 
 
 def default_model(tool: str, mode: str) -> str | None:

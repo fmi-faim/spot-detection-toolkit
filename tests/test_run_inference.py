@@ -1,6 +1,9 @@
-import pytest
 from pathlib import Path
+
+import pytest
+
 from spot_detection_toolkit.run_inference import run_inference
+
 
 @pytest.mark.parametrize("tool", ["piscis", "ufish", "spotiflow", "log"])
 def test_run_inference(tool, tmp_path):
@@ -11,5 +14,5 @@ def test_run_inference(tool, tmp_path):
         output_root=tmp_path,
         mode="2d",
     )
-    assert (Path(results_dir).exists())
-    assert any((Path(results_dir).iterdir()))
+    assert Path(results_dir).exists()
+    assert any(Path(results_dir).iterdir())

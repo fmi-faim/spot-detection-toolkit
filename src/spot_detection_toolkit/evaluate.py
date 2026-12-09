@@ -216,21 +216,21 @@ def summarize(
     scored = per_image[per_image["n_true"] >= min_true]
     if scored.empty:
         return pd.DataFrame()
-    agg = dict(
-        n_images=("image", "nunique"),
-        TP_total=("TP", "sum"),
-        FP_total=("FP", "sum"),
-        FN_total=("FN", "sum"),
-        total_gt_spots=("n_true", "sum"),
-        total_pred_spots=("n_pred", "sum"),
-        precision_mean=("precision", "mean"),
-        recall_mean=("recall", "mean"),
-        f1_mean=("f1", "mean"),
-        f1_integral_mean=("f1_integral", "mean"),
-        f1_integral_std=("f1_integral", "std"),
-        f1_integral_median=("f1_integral", "median"),
-        distance_error_mean=("distance_error", "mean"),
-    )
+    agg = {
+        "n_images": ("image", "nunique"),
+        "TP_total": ("TP", "sum"),
+        "FP_total": ("FP", "sum"),
+        "FN_total": ("FN", "sum"),
+        "total_gt_spots": ("n_true", "sum"),
+        "total_pred_spots": ("n_pred", "sum"),
+        "precision_mean": ("precision", "mean"),
+        "recall_mean": ("recall", "mean"),
+        "f1_mean": ("f1", "mean"),
+        "f1_integral_mean": ("f1_integral", "mean"),
+        "f1_integral_std": ("f1_integral", "std"),
+        "f1_integral_median": ("f1_integral", "median"),
+        "distance_error_mean": ("distance_error", "mean"),
+    }
     by = list(by)
     frames = [scored.groupby(by).agg(**agg).reset_index()]
     if add_all and "subset" in by:
