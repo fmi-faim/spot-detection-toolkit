@@ -34,13 +34,12 @@ source = "vcs"
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["win-64","linux-64", "osx-arm64", { name = "gpu-linux-64", platform = "linux-64", cuda = "12.0" }]
+platforms = ["win-64","linux-64", "osx-arm64", { name = "gpu-linux-64", subdir = "linux-64", cuda = "12.0" }]
 
 [tool.pixi.pypi-dependencies]
 spot_detection_toolkit = { path = ".", editable = true }
 
 [tool.pixi.dependencies]
-python = "<3.15"
 pandas = ">=3.1.1,<4"
 tifffile = ">=2026.11.16,<2027"
 scipy = ">=1.18.1,<2"
@@ -59,7 +58,9 @@ all = { features = ["piscis", "ufish", "spotiflow"], solve-group = "default" }
 test-piscis = { features = ["test", "piscis"], solve-group = "default" }
 test-ufish = { features = ["test", "ufish"], solve-group = "default" }
 test-spotiflow = { features = ["test", "spotiflow"], solve-group = "default" }
-test-all = { features = ["test", "piscis", "ufish", "spotiflow"], solve-group = "default" }
+test-all-py312 = { features = ["test", "piscis", "ufish", "spotiflow", "py312"], solve-group = "default" }
+test-all-py313 = { features = ["test", "piscis", "ufish", "spotiflow", "py313"], solve-group = "py313" }
+# test-all-py314 = { features = ["test", "piscis", "ufish", "spotiflow", "py314"], solve-group = "py314" }
 jupyter = { features = ["jupyter"], solve-group = "default" }
 napari = { features = ["napari"], solve-group = "default" }
 ufish-gpu = ["cuda", "ufish"]
@@ -75,6 +76,16 @@ hatch = ">=1.18.2,<2"
 [tool.pixi.environments.build.tasks]
 build = "hatch build"
 
+[tool.pixi.feature.py312.dependencies]
+python = ">=3.12,<3.13"
+
+[tool.pixi.feature.py313.dependencies]
+python = ">=3.13,<3.14"
+
+# spotiflow not available for Python 3.14 yet, due to crick dependency
+# [tool.pixi.feature.py314.dependencies]
+# python = ">=3.14,<3.15"
+
 [tool.pixi.feature.piscis.dependencies]
 piscis = ">=1.1.0,<2"
 
@@ -82,7 +93,7 @@ piscis = ">=1.1.0,<2"
 ufish = ">=0.1.1,<0.2"
 
 [tool.pixi.feature.spotiflow.dependencies]
-pytorch = ">=2.14.1,<3"
+spotiflow = ">=0.6.5,<0.7"
 
 [tool.pixi.feature.test.dependencies]
 pytest = ">=9.2.0,<10"
@@ -104,6 +115,3 @@ platforms = ["gpu-linux-64"]
 
 [tool.pixi.feature.cuda.target.gpu-linux-64.dependencies]
 pytorch-gpu = ">=2.13.0,<3"
-
-[dependency-groups]
-spotiflow = ["spotiflow>=0.6.5,<0.7"]
